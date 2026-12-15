@@ -14,3 +14,18 @@ node_modules/
 
 # Build output
 dist/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.backup
+terraform-state-backup.json
+
+# Jenkins agent
+agent.jar
+
+# Database backup directory
+backup/

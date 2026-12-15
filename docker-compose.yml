@@ -1,7 +1,6 @@
-
 services:
   mongodb:
-    image: mongo:8
+    image: mongo:7.0
     container_name: apartmentcare-mongodb
     restart: unless-stopped
     volumes:
@@ -10,8 +9,7 @@ services:
       - apartmentcare-network
 
   backend:
-    build:
-      context: ./Backend
+    image: pamudithilhara/apartmentcare-backend:latest
     container_name: apartmentcare-backend
     ports:
       - "5000:5000"
@@ -26,8 +24,7 @@ services:
       - apartmentcare-network
 
   frontend:
-    build:
-      context: ./Frontend
+    image: pamudithilhara/apartmentcare-frontend:latest
     container_name: apartmentcare-frontend
     ports:
       - "5173:80"

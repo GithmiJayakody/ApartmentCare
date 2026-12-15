@@ -36,7 +36,7 @@ function connectionFailure(error) {
     if (codes.has("ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR")) return "Atlas rejected the TLS handshake before authentication. Check whether this machine's current public IP is in the project's Network Access list, then check the network/TLS path.";
     if (codes.has("CERT_HAS_EXPIRED") || codes.has("UNABLE_TO_VERIFY_LEAF_SIGNATURE") || codes.has("SELF_SIGNED_CERT_IN_CHAIN")) return "Atlas certificate verification failed. Check the machine's clock and trusted certificates; keep TLS verification enabled.";
     if (error?.code === "EADDRINUSE") return "Backend port is already in use. Stop the other listener or check PORT in Backend/.env.";
-    if (/Mongo|Mongoose/.test(error?.name || "")) return "No Atlas server could be selected. Check the project's IP access list, cluster status and outbound TCP port 27017. Run npm.cmd run check:db for DNS/TLS diagnostics.";
+    if (/Mongo|Mongoose/.test(error?.name || "")) return "MongoDB diagnostic: " + [...new Set(causes.flatMap((c) => [c.name, c.code, c.codeName, c.syscall, c.message].filter(Boolean).map(String)))].join(" | ");
     return "Startup failed. Check the backend configuration and port availability.";
 }
 
