@@ -1,0 +1,43 @@
+---
+- name: Deploy ApartmentCare to Azure Container Apps
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    resource_group: rg-apartmentcare
+
+    backend_app: aca-apartmentcare-backend
+    backend_image: githmikj/apartmentcare-backend:latest
+
+    frontend_app: aca-apartmentcare-frontend
+    frontend_image: pamudithilhara/apartmentcare-frontend:latest
+
+  tasks:
+    - name: Update Backend Container App
+      ansible.builtin.command:
+        argv:
+          - az
+          - containerapp
+          - update
+          - --name
+          - "{{ backend_app }}"
+          - --resource-group
+          - "{{ resource_group }}"
+          - --image
+          - "{{ backend_image }}"
+      changed_when: true
+
+    - name: Update Frontend Container App
+      ansible.builtin.command:
+        argv:
+          - az
+          - containerapp
+          - update
+          - --name
+          - "{{ frontend_app }}"
+          - --resource-group
+          - "{{ resource_group }}"
+          - --image
+          - "{{ frontend_image }}"
+      changed_when: true
