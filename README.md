@@ -215,3 +215,5 @@ docker compose down
 ---
 
 *Developed as a DevOps Engineering project.*
+## CI/CD Automation
+This project uses Jenkins, Docker Hub, and Ansible to automate build and deployment.
